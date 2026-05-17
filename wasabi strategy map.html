@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>わさび戦略マップ｜短期で稼ぐ作戦</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@500;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fdf6ec;
+  --bg-card: #ffffff;
+  --ink: #1d2a1f;
+  --ink-soft: #5a6b5d;
+  --leaf: #2d5b3e;
+  --leaf-deep: #1a3d27;
+  --gold: #d4a64a;
+  --gold-soft: #f0d795;
+  --coral: #e85d4e;
+  --coral-soft: #fbe0db;
+  --line: #e8dfce;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Zen Kaku Gothic New', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  background-image: 
+    radial-gradient(circle at 10% 10%, rgba(212,166,74,0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(45,91,62,0.06) 0%, transparent 40%);
+  min-height: 100vh;
+}
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 20px 18px 80px;
+}
+
+/* ─── Header ─── */
+.hero {
+  background: linear-gradient(135deg, var(--leaf-deep) 0%, var(--leaf) 100%);
+  color: #fff;
+  border-radius: 24px;
+  padding: 28px 24px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -30px;
+  right: -30px;
+  width: 160px;
+  height: 160px;
+  background: var(--gold);
+  border-radius: 50%;
+  opacity: 0.25;
+  filter: blur(20px);
+}
+.hero::after {
+  content: "🐾";
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  font-size: 24px;
+  opacity: 0.4;
+}
+.hero-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: var(--gold-soft);
+  margin-bottom: 4px;
+}
+.hero h1 {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-weight: 900;
+  font-size: 26px;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 1;
+}
+.hero h1 .accent {
+  color: var(--gold-soft);
+}
+.hero-sub {
+  font-size: 13px;
+  opacity: 0.85;
+  line-height: 1.6;
+}
+.hero-date {
+  display: inline-block;
+  margin-top: 12px;
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 2px;
+  font-size: 14px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,0.12);
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* ─── Axis ─── */
+.axis {
+  background: var(--bg-card);
+  border-radius: 20px;
+  padding: 20px 22px;
+  margin-bottom: 24px;
+  border: 1px solid var(--line);
+  position: relative;
+}
+.axis-tag {
+  display: inline-block;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  background: var(--leaf);
+  color: #fff;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.axis-title {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-weight: 700;
+  font-size: 19px;
+  margin-bottom: 6px;
+  color: var(--leaf-deep);
+}
+.axis-desc {
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+.axis-desc strong { color: var(--coral); font-weight: 700; }
+
+/* ─── Section ─── */
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 28px 4px 14px;
+}
+.section-heading .num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+.section-heading h2 {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-weight: 900;
+  font-size: 19px;
+  color: var(--ink);
+}
+.section-heading .week {
+  margin-left: auto;
+  font-size: 11px;
+  background: var(--coral-soft);
+  color: var(--coral);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+/* ─── Pillar Cards ─── */
+.pillar {
+  background: var(--bg-card);
+  border-radius: 20px;
+  padding: 20px 20px 16px;
+  margin-bottom: 16px;
+  border: 1px solid var(--line);
+  position: relative;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.pillar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(45,91,62,0.08);
+}
+.pillar.priority-1 {
+  background: linear-gradient(135deg, #fff 0%, #fff8ea 100%);
+  border-color: var(--gold-soft);
+}
+.pillar-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+.pillar-rank {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--leaf-deep);
+  color: var(--gold-soft);
+  border-radius: 12px;
+  letter-spacing: 0;
+}
+.priority-1 .pillar-rank { background: var(--gold); color: var(--leaf-deep); }
+.pillar-title {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+  flex: 1;
+  min-width: 160px;
+}
+.pillar-meta {
+  font-size: 11px;
+  background: var(--leaf);
+  color: #fff;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.priority-1 .pillar-meta { background: var(--coral); }
+
+.pillar-why {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  font-style: italic;
+  border-left: 3px solid var(--gold);
+  padding-left: 10px;
+  margin: 10px 0 14px;
+  line-height: 1.5;
+}
+
+.task-list {
+  list-style: none;
+  padding: 0;
+}
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px dashed var(--line);
+  cursor: pointer;
+  user-select: none;
+}
+.task-item:first-child { border-top: none; }
+.task-check {
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--leaf);
+  border-radius: 7px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  transition: all 0.2s;
+  margin-top: 1px;
+}
+.task-check::after {
+  content: "✓";
+  color: #fff;
+  font-weight: 900;
+  font-size: 14px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.task-item.done .task-check {
+  background: var(--leaf);
+  border-color: var(--leaf);
+}
+.task-item.done .task-check::after { opacity: 1; }
+.task-item.done .task-text {
+  color: var(--ink-soft);
+  text-decoration: line-through;
+  text-decoration-color: var(--gold);
+}
+.task-text {
+  font-size: 14px;
+  line-height: 1.55;
+  flex: 1;
+}
+
+/* ─── KPI ─── */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.kpi-card {
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  text-align: center;
+}
+.kpi-card.highlight {
+  background: linear-gradient(135deg, var(--coral) 0%, #d44535 100%);
+  border-color: var(--coral);
+  color: #fff;
+}
+.kpi-label {
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.kpi-card.highlight .kpi-label { color: rgba(255,255,255,0.85); }
+.kpi-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 30px;
+  text-align: center;
+  color: var(--leaf-deep);
+  padding: 0;
+  letter-spacing: 1px;
+}
+.kpi-card.highlight .kpi-input { color: #fff; }
+.kpi-input:focus { outline: none; }
+
+/* ─── Net Stock ─── */
+.stock {
+  background: var(--bg-card);
+  border-radius: 16px;
+  padding: 16px 18px;
+  border: 1px dashed var(--gold);
+  margin-bottom: 16px;
+}
+.stock-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  margin-bottom: 8px;
+}
+.stock-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.stock-tag {
+  font-size: 12px;
+  background: var(--bg);
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+/* ─── Footer ─── */
+.foot {
+  text-align: center;
+  margin-top: 32px;
+  padding: 20px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  border-top: 1px solid var(--line);
+}
+.foot-quote {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--leaf);
+  margin-bottom: 6px;
+}
+
+.reset-btn {
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11px;
+  cursor: pointer;
+  margin-top: 10px;
+  font-family: inherit;
+}
+.reset-btn:hover { background: var(--bg); }
+
+.progress-bar {
+  margin-top: 12px;
+  height: 6px;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold) 0%, var(--coral) 100%);
+  width: 0%;
+  transition: width 0.4s ease;
+}
+.progress-text {
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin-top: 6px;
+  text-align: right;
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 380px) {
+  .hero h1 { font-size: 22px; }
+  .kpi-input { font-size: 24px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-label">WASABI STRATEGY MAP</div>
+    <h1>短期で<span class="accent">稼ぐ</span>×<br>毎日<span class="accent">接触</span>作戦</h1>
+    <div class="hero-sub">導線整備して、つぶやきで人柄を見せて、スキマ依頼につなげる。</div>
+    <span class="hero-date" id="dateTag">2026.05.17 START</span>
+  </div>
+
+  <!-- 軸 -->
+  <div class="axis">
+    <div class="axis-tag">CORE AXIS</div>
+    <div class="axis-title">導線整備 × 接触頻度UP</div>
+    <div class="axis-desc">
+      つぶやき／記事で人柄を知ってもらう → プロフィール経由で<strong>スキマ依頼</strong>へ流す。<br>
+      接触は<strong>毎日</strong>。導線は<strong>1回作って磨く</strong>。
+    </div>
+  </div>
+
+  <!-- 今週の3本柱 -->
+  <div class="section-heading">
+    <span class="num">01</span>
+    <h2>今週の3本柱</h2>
+    <span class="week">5/17-23</span>
+  </div>
+
+  <!-- Pillar 1 -->
+  <div class="pillar priority-1">
+    <div class="pillar-head">
+      <div class="pillar-rank">①</div>
+      <div class="pillar-title">スキマ依頼の導線整備</div>
+      <div class="pillar-meta">最優先・1日</div>
+    </div>
+    <div class="pillar-why">これが無いと他の発信が全部ザルになる</div>
+    <ul class="task-list" data-pillar="p1">
+      <li class="task-item"><div class="task-check"></div><div class="task-text">リベシティのプロフィール文を再点検</div></li>
+      <li class="task-item"><div class="task-check"></div><div class="task-text">スキマ「お話聞きます」ページの文言チェック</div></li>
+      <li class="task-item"><div class="task-check"></div><div class="task-text">つぶやき末尾の誘導テンプレを3パターン作成</div></li>
+      <li class="task-item"><div class="task-check"></div><div class="task-text">プロフィールに最新のオフ会・USJ実績を反映</div></li>
+    </ul>
+  </div>
+
+  <!-- Pillar 2 -->
+  <div class="pillar">
+    <div class="pillar-head">
+      <div class="pillar-rank">②</div>
+      <div class="pillar-title">つぶやき欄ルーティン化</div>
+      <div class="pillar-meta">毎日30分</div>
+    </div>
+    <div class="pillar-why">再現性◎ × 人柄◎ × 数字（いいね）が見える</div>
+    <ul class="task-list" data-pillar="p2">
+      <li class="task-item"><div class="task-check"></div><div class="task-text">朝：体験・気づき系を1投稿（思いも添えて）</div></li>
+      <li class="task-item"><div class="task-check"></div><div class="task-text">夜：感謝・人柄系を1投稿</div></li>
+      <li class="task-item"><div class="task-check"></div><div class="task-text">フォロー中の人のつぶやきに5件コメント</div></li>
+      <li class="task-item"><div class="task-check"></div><div class="task-text">こども会員に39ポイントを1人/日</div></li>
+      <li class="task-item"><div class="task-check"></div><div class="task-text">USJネタを3〜5本ストック化</div></li>
+    </ul>
+  </div>
+
+  <!-- Pillar 3 -->
+  <div class="pillar">
+    <div class="pillar-head">
+      <div class="pillar-rank">③</div>
+      <div class="pillar-title">価値観マップ記事を書く</div>
+      <div class="pillar-meta">2〜3日</div>
+    </div>
+    <div class="pillar-why">USJテンション残ってるうちに書くのが鉄則</div>
+    <ul class="task-list" data-pillar="p3">
+      <li class="task-item"><div class="task-check"></div><div class="task-text">構成案：クロコちゃんとの対話プロセス</div></li>
+      <li class="task-item"><div class="task-check"></div><div class="task-text">本文ドラフト：自信→行動力爆上がりストーリー</div></li>
+      <li class="task-item"><div class="task-check"></div><div class="task-text">記事末にスキマ誘導を入れる</div></li>
+      <li class="task-item"><div class="task-check"></div><div class="task-text">ノウハウ図書館に投稿＆つぶやきで告知</div></li>
+    </ul>
+  </div>
+
+  <!-- 来週以降 -->
+  <div class="section-heading">
+    <span class="num">02</span>
+    <h2>来週以降</h2>
+    <span class="week">5/24-</span>
+  </div>
+
+  <div class="pillar">
+    <div class="pillar-head">
+      <div class="pillar-rank">④</div>
+      <div class="pillar-title">USJオフ会レポ記事</div>
+      <div class="pillar-meta">5/24週</div>
+    </div>
+    <div class="pillar-why">「ぼっち発起人」ストーリーが強い</div>
+    <ul class="task-list" data-pillar="p4">
+      <li class="task-item"><div class="task-check"></div><div class="task-text">写真と募集要項を素材整理</div></li>
+      <li class="task-item"><div class="task-check"></div><div class="task-text">「ぼっち発起人→各地に友人」流れで構成</div></li>
+      <li class="task-item"><div class="task-check"></div><div class="task-text">投稿＆スキマ誘導セット</div></li>
+    </ul>
+  </div>
+
+  <div class="pillar">
+    <div class="pillar-head">
+      <div class="pillar-rank">⑤</div>
+      <div class="pillar-title">サンキューポイント習慣化</div>
+      <div class="pillar-meta">継続</div>
+    </div>
+    <div class="pillar-why">「いただくポイント以上に働く」精神</div>
+    <ul class="task-list" data-pillar="p5">
+      <li class="task-item"><div class="task-check"></div><div class="task-text">毎日5人にサンキューポイント</div></li>
+      <li class="task-item"><div class="task-check"></div><div class="task-text">3,000P到達したら換金</div></li>
+    </ul>
+  </div>
+
+  <!-- ネタストック -->
+  <div class="section-heading">
+    <span class="num">03</span>
+    <h2>ネタストック</h2>
+  </div>
+  <div class="stock">
+    <div class="stock-label">SAVED FOR LATER</div>
+    <div class="stock-list">
+      <span class="stock-tag">ネットワークビジネス体験</span>
+      <span class="stock-tag">飛行機ママおつかれ</span>
+      <span class="stock-tag">コミュ苦手な人へ</span>
+      <span class="stock-tag">パチンコ玉エピ</span>
+      <span class="stock-tag">推し活×美容</span>
+      <span class="stock-tag">大阪チャット活用術</span>
+    </div>
+  </div>
+
+  <!-- KPI -->
+  <div class="section-heading">
+    <span class="num">04</span>
+    <h2>週次KPI（毎週日曜更新）</h2>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi-card highlight">
+      <div class="kpi-label">★ スキマ依頼数</div>
+      <input class="kpi-input" type="number" data-kpi="k1" placeholder="0">
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">つぶやき投稿</div>
+      <input class="kpi-input" type="number" data-kpi="k2" placeholder="0">
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">いいね数</div>
+      <input class="kpi-input" type="number" data-kpi="k3" placeholder="0">
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">フォロワー増</div>
+      <input class="kpi-input" type="number" data-kpi="k4" placeholder="0">
+    </div>
+  </div>
+
+  <div class="kpi-card" style="grid-column: 1/-1;">
+    <div class="kpi-label">サンキューP獲得</div>
+    <input class="kpi-input" type="number" data-kpi="k5" placeholder="0">
+  </div>
+
+  <!-- Progress -->
+  <div class="axis" style="margin-top:24px;">
+    <div class="axis-tag">PROGRESS</div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-text" id="progressText">0 / 18 TASKS</div>
+    <button class="reset-btn" onclick="resetAll()">↻ 全リセット</button>
+  </div>
+
+  <div class="foot">
+    <div class="foot-quote">「信頼できる人と、心ときめく体験を、自由に。」</div>
+    クロコちゃんと作った戦略マップ ｜ for わさび 🐈‍⬛
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'wasabi_strategy_v1';
+
+async function loadState() {
+  try {
+    const result = await window.storage.get(STORAGE_KEY);
+    if (result && result.value) {
+      return JSON.parse(result.value);
+    }
+  } catch (e) {
+    // key not found, return empty
+  }
+  return { tasks: {}, kpi: {} };
+}
+
+async function saveState(state) {
+  try {
+    await window.storage.set(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    console.error('Save failed', e);
+  }
+}
+
+let state = { tasks: {}, kpi: {} };
+
+function updateProgress() {
+  const items = document.querySelectorAll('.task-item');
+  const done = document.querySelectorAll('.task-item.done');
+  const pct = items.length ? (done.length / items.length) * 100 : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `${done.length} / ${items.length} TASKS`;
+}
+
+function bindTasks() {
+  document.querySelectorAll('.task-list').forEach(list => {
+    const pillarKey = list.dataset.pillar;
+    list.querySelectorAll('.task-item').forEach((item, idx) => {
+      const taskKey = `${pillarKey}_${idx}`;
+      if (state.tasks[taskKey]) item.classList.add('done');
+      item.addEventListener('click', async () => {
+        item.classList.toggle('done');
+        state.tasks[taskKey] = item.classList.contains('done');
+        await saveState(state);
+        updateProgress();
+      });
+    });
+  });
+}
+
+function bindKPI() {
+  document.querySelectorAll('.kpi-input').forEach(input => {
+    const key = input.dataset.kpi;
+    if (state.kpi[key] !== undefined) input.value = state.kpi[key];
+    input.addEventListener('change', async () => {
+      state.kpi[key] = input.value;
+      await saveState(state);
+    });
+  });
+}
+
+async function resetAll() {
+  if (!confirm('全部リセットしていい？')) return;
+  state = { tasks: {}, kpi: {} };
+  await saveState(state);
+  document.querySelectorAll('.task-item').forEach(i => i.classList.remove('done'));
+  document.querySelectorAll('.kpi-input').forEach(i => i.value = '');
+  updateProgress();
+}
+
+(async () => {
+  state = await loadState();
+  bindTasks();
+  bindKPI();
+  updateProgress();
+})();
+</script>
+</body>
+</html>
